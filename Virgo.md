@@ -15,3 +15,4 @@ echo "\n Duration of the IC:" 2>> times.dat 1>&2
 { time singularity exec $CON make RuRu_200.0_IC -j10 2>>gen_${SLURM_JOB_ID}.err ; } 2>>times.dat
 wait
 ```
+Note that by using `>>` the output is just appended to the file while a `>` would overwrite it.
