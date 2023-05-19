@@ -43,5 +43,13 @@ Pi_num_xi[ipt][iphi][mu] += pds * nf * (1. - nf) * levi(mu, nu, rh, sg)
                      * ( surf[iel].dbeta[rh][ta] + surf[iel].dbeta[ta][rh]);
 ```
 
+### Adding New Polarization Contribution
+
+The new expression to be added is presented in Eq.(26) of [arXiv:2208.01955](https://arxiv.org/pdf/2208.01955.pdf) (see [arXiv:2203.04766](https://arxiv.org/pdf/2203.04766.pdf) for the more detailed paper).
+
+#### First approach
+As a first approach, we want to set 
+$$\tilde{\Omega}^{\mu\nu}=\tilde{\varpi}^{\mu\nu}$$
+in Eq.(26) (and neglect the $\chi$ part) which should then coincide with the standard polarization expression from Becattini. We want to check that the results from this part reproduce the results by Becattini ([PhysRevLett:127.272302](https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.127.272302) Fig.2 upper right P_varpi)
 
 # Isobar
