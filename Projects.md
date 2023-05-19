@@ -12,7 +12,17 @@ This extension of vHLLE can be found on the vHLLE branch `polarization_dbeta_dec
 ### Code & Calculations
 
 The actual calculation of the polarization is done in `particlizationCalc/src/gen.cpp` lines 219-226. The formula that is currently implemented has two contributions:
-- The first contribution (`Pi_num[ipt][iphi][mu]` in line 220) is the numerator of the standard polarization expression known from [arxiv:1610.04717](https://arxiv.org/pdf/1610.04717.pdf). It can easily be obtained by inserting Eq.(9) into Eq.(10).
+- The first contribution (`Pi_num[ipt][iphi][mu]` in line 220) is the numerator of the standard polarization expression known from [arxiv:1610.04717](https://arxiv.org/pdf/1610.04717.pdf). It can easily be obtained by inserting Eq.(9) into Eq.(10). The code uses the following nomenclature:
+
+   ```
+   Pi_num[ipt][iphi][mu] += pds * nf * (1. - nf) * levi(mu, nu, rh, sg) * p_[sg] * surf[iel].dbeta[nu][rh];
+   ```
+   - `pds` $=d\Sigma_\lambda p^\lambda$
+   - `nf` - Fermi-Dirac distribution
+   - `levi(mu, nu, rh, sg)` $=\epsilon^{\mu\nu\rho\sigma}$
+   - `p_` $=p_\mu=g_{\mu\nu}p^\nu$
+   - `dbeta` $=\varpi_{\nu\rho}$
+ 
 
 
 # Isobar
