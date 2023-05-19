@@ -17,7 +17,7 @@ The most important output of this hydro version is the file `beta.dat`. It's out
 
 The actual calculation of the polarization is done in `particlizationCalc/src/gen.cpp` lines 219-226. The formula that is currently implemented has two contributions:
 #### 1. Standard Polarization Term 
-The first contribution (`Pi_num[ipt][iphi][mu]` in line 220) is the numerator of the standard polarization expression known from [arxiv:1610.04717](https://arxiv.org/pdf/1610.04717.pdf). It can easily be obtained by inserting Eq.(9) into Eq.(10). The code uses the following nomenclature:
+The first contribution (`Pi_num[ipt][iphi][mu]` in line 220) is the numerator of the standard polarization expression known from [arXiv:1610.04717](https://arxiv.org/pdf/1610.04717.pdf). It can easily be obtained by inserting Eq.(9) into Eq.(10). The code uses the following nomenclature:
 
 ```
 Pi_num[ipt][iphi][mu] += pds * nf * (1. - nf) * levi(mu, nu, rh, sg) 
@@ -34,7 +34,14 @@ The denominator of Eq.(10) is calculated in line 214 and reads:
 ```
 Pi_den[ipt][iphi] += pds * nf ;
 ```
- 
+#### 2. Polarization from Thermal Shear
+
+The second contribution which is also implemented in the code originates from thermal shear contributions. In lines 224-226 the numerator of the shear contributions is implemented and reads (see [arXiv:2103.14621](https://arxiv.org/pdf/2103.14621.pdf) Eq.(3))
+```
+Pi_num_xi[ipt][iphi][mu] += pds * nf * (1. - nf) * levi(mu, nu, rh, sg)
+                     * p_[sg] * p[ta] / p[0] * tvect[nu]
+                     * ( surf[iel].dbeta[rh][ta] + surf[iel].dbeta[ta][rh]);
+```
 
 
 # Isobar
