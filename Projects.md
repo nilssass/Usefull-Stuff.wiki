@@ -1,0 +1,18 @@
+# Polarization
+### Setup
+An instruction to install the complete setup for polarization calculations can be found in this [README](https://github.com/yukarpenko/particlizationCalc/tree/polar_xi). In the following I quickly summarize the necessary steps.
+
+To calculate polarizations from the hyper surface, two stages are needed: 
+1) An updated version of vHLLE which extends the output to include all components of the thermal vorticity tensor _(called `dbeta` in the code)_
+$$\varpi_{\mu\nu}=-\frac{1}{2} (\partial_\mu \beta_\nu - \partial_\nu \beta_\mu)$$
+This extension of vHLLE can be found on the vHLLE branch `polarization_dbeta_dec2021` ([vHLLE_polarization](https://github.com/yukarpenko/vhlle/tree/polarization_dbeta_dec2021))
+
+2) A sampling method that calculates the $\Lambda$ polarization from the previous outputs. This updated sampler can be found on the `polar_xi` branch in Iurii's `particlizationCalc` repository ([particlizationCalc](https://github.com/yukarpenko/particlizationCalc/tree/polar_xi)).
+
+### Code & Calculations
+
+The actual calculation of the polarization is done in `particlizationCalc/src/gen.cpp` lines 219-226. The formula that is currently implemented has two contributions:
+- The first contribution (`Pi_num[ipt][iphi][mu]` in line 220) is the numerator of the standard polarization expression known from [arxiv:1610.04717](https://arxiv.org/pdf/1610.04717.pdf). It can easily be obtained by inserting Eq.(9) into Eq.(10).
+
+
+# Isobar
